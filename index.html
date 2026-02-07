@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Tracking Particles</title>
+    <meta name="description" content="Interactive particle system controlled by eye tracking">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- WebGazer.js - Simple Eye Tracking Library -->
+    <script src="https://cdn.jsdelivr.net/npm/webgazer@2.1.2/dist/webgazer.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Vignette Overlay -->
+    <div class="vignette"></div>
+
+    <!-- Main Content -->
+    <main class="content" id="mainContent">
+        <h1 class="title">
+            <span class="title-icon">✨</span>
+            Eye Tracking Particles
+        </h1>
+        <p class="subtitle">시선을 따라 움직이는 파티클</p>
+        <p class="hint" id="statusHint">아이트래킹을 시작하려면 버튼을 클릭하세요</p>
+    </main>
+
+    <!-- Calibration UI -->
+    <div class="calibration-overlay" id="calibrationOverlay">
+        <div class="calibration-instruction">
+            <h2>👁️ 캘리브레이션</h2>
+            <p>아래 점들을 <strong>바라보면서</strong> 클릭하세요</p>
+            <p class="calibration-progress" id="calibrationProgress">0 / 9</p>
+        </div>
+        <div class="calibration-points" id="calibrationPoints">
+            <!-- Points will be added by JS -->
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+        <button class="btn-glass" id="startBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 7l-7 5 7 5V7z"></path>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>카메라 시작</span>
+        </button>
+        <button class="btn-glass" id="calibrateBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span>캘리브레이션</span>
+        </button>
+        <button class="btn-glass" id="trackingBtn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                    d="M20.188 10.934c.388.472.582.708.582 1.066s-.194.594-.582 1.066C18.768 14.79 15.636 18 12 18c-3.636 0-6.768-3.21-8.188-4.934-.388-.472-.582-.708-.582-1.066s.194-.594.582-1.066C5.232 9.21 8.364 6 12 6c3.636 0 6.768 3.21 8.188 4.934z">
+                </path>
+            </svg>
+            <span>트래킹 시작</span>
+        </button>
+    </div>
+
+    <!-- Gaze Indicator -->
+    <div class="gaze-indicator" id="gazeIndicator"></div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">웹캠 초기화 중...</p>
+    </div>
+
+    <!-- Copyright Footer -->
+    <footer class="copyright">
+        Made with ♥ by <strong>krazyeom</strong> © 2026
+    </footer>
+
+    <script src="particles.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
